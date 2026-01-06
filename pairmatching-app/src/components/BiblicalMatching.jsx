@@ -7,7 +7,7 @@ import { CheckCircle2, XCircle, RotateCcw, Trophy, ArrowRight, Loader2 } from 'l
 import { createPageUrl } from '../utils';
 import { loadGoogleSheetData } from '../components/GoogleSheetsLoader';
 
-export default function BiblicalMatching() {
+export default function BiblePairMatching() {
   const navigate = useNavigate();
   const [topicData, setTopicData] = useState(null);
   const [characters, setCharacters] = useState([]);

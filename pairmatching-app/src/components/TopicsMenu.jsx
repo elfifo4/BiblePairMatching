@@ -1,10 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { Card } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Loader2, AlertCircle } from 'lucide-react';
-import { createPageUrl } from '../utils';
-import { loadGoogleSheetData } from '../components/GoogleSheetsLoader';
+import { createPageUrl } from '../utils.js';
+import { loadGoogleSheetData } from '../pages/GoogleSheetsLoader';
 
 export default function TopicsMenu() {
   const [topics, setTopics] = useState([]);
@@ -33,7 +29,7 @@ export default function TopicsMenu() {
     return (
       <div className="min-h-screen bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50 flex items-center justify-center" dir="rtl">
         <div className="text-center">
-          <Loader2 className="w-12 h-12 text-amber-600 animate-spin mx-auto mb-4" />
+          <div className="w-12 h-12 text-amber-600 animate-spin mx-auto mb-4">טוען...</div>
           <p className="text-lg text-amber-800">טוען נושאים...</p>
         </div>
       </div>
@@ -43,13 +39,13 @@ export default function TopicsMenu() {
   if (error) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50 flex items-center justify-center" dir="rtl">
-        <Card className="p-8 max-w-md">
-          <AlertCircle className="w-12 h-12 text-red-500 mx-auto mb-4" />
+        <div className="p-8 max-w-md">
+          <div className="w-12 h-12 text-red-500 mx-auto mb-4">שגיאה</div>
           <p className="text-center text-lg text-gray-700 mb-4">{error}</p>
-          <Button onClick={loadTopics} className="w-full bg-amber-600 hover:bg-amber-700">
+          <button onClick={loadTopics} className="w-full bg-amber-600 hover:bg-amber-700">
             נסה שוב
-          </Button>
-        </Card>
+          </button>
+        </div>
       </div>
     );
   }
@@ -67,9 +63,9 @@ export default function TopicsMenu() {
 
         <div className="grid gap-4">
           {topics.map((topic, index) => (
-            <Card
+            <div
               key={topic.id}
-              onClick={() => window.location.href = createPageUrl(`BiblicalMatching?topicId=${topic.id}`)}
+              onClick={() => window.location.href = createPageUrl(`BiblePairMatching?topicId=${topic.id}`)}
               className="p-5 bg-white/90 backdrop-blur-sm hover:shadow-lg transition-all cursor-pointer hover:scale-[1.02]"
             >
                 <div className="flex items-start gap-3">
@@ -84,7 +80,7 @@ export default function TopicsMenu() {
                     </div>
                   </div>
                 </div>
-              </Card>
+              </div>
           ))}
         </div>
       </div>

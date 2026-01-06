@@ -69,7 +69,7 @@ export default function TopicsMenu() {
           {topics.map((topic, index) => (
             <Card
               key={topic.id}
-              onClick={() => window.location.href = createPageUrl(`BiblicalMatching?topicId=${topic.id}`)}
+              onClick={() => window.location.href = createPageUrl(`BiblePairMatching?topicId=${topic.id}`)}
               className="p-5 bg-white/90 backdrop-blur-sm hover:shadow-lg transition-all cursor-pointer hover:scale-[1.02]"
             >
                 <div className="flex items-start gap-3">
