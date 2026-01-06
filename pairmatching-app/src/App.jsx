@@ -1,11 +1,12 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import "./App.css";
 
-function App() {
-  const [count, setCount] = useState(0)
+import Layout from "./Layout.jsx";
+import GoogleSheetsLoader from "./Pages/GoogleSheetsLoader.jsx";
+// import BiblicalMatching from "./Components/BiblicalMatching.jsx";
+// import TopicsMenu from "./Components/TopicsMenu.jsx";
 
+export default function App() {
+  // Start with one page so we can verify everything compiles.
   return (
     <>
       <div>
@@ -31,5 +32,3 @@ function App() {
     </>
   )
 }
-
-export default App
