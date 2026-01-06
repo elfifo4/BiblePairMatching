@@ -1,1 +1,23 @@
-/pairmatching-app/.vite/deps/
+# IDE files
+.idea/
+
+# Dependencies
+/pair-matching-app/node_modules/
+
+# Vite build output
+/pair-matching-app/dist/
+
+# Vite cache
+/pair-matching-app/.vite/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS generated files
+.DS_Store
+*.swo
+*~
+/node_modules/
